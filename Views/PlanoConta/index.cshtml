@@ -1,0 +1,86 @@
+@using myfinance_web_dotnet.Models
+
+@{
+    ViewData["Title"] = "Plano De Contas";
+}
+
+<h1>@ViewData["Title"]</h1>
+
+<button type="button" class="btn btn-primary" onclick="Novo()">
+    Criar item de Plano de Conta
+</button>
+
+<br />
+<br />
+
+<table class="table table-bordered">
+
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Descrição</th>
+            <th>Tipo</th>
+            <th>Ação</th>
+            <th>Ação</th>
+        </tr>
+    </thead>
+
+
+    <tbody>
+
+        @foreach (var item in (List<PlanoContaModel>)ViewBag.ListaPlanoConta)
+        {
+            <tr>
+
+                <td>@item.Id</td>
+
+                <td>@item.Descricao</td>
+
+                <td>@item.Tipo</td>
+
+
+                <td>
+                    <button type="button"
+                            class="btn btn-outline-warning"
+                            onclick="Atualizar(@item.Id)">
+                        Editar
+                    </button>
+                </td>
+
+
+                <td>
+                    <button type="button"
+                            class="btn btn-outline-danger"
+                            onclick="Excluir(@item.Id)">
+                        Excluir
+                    </button>
+                </td>
+
+            </tr>
+        }
+
+    </tbody>
+
+</table>
+
+
+<script>
+
+    function Novo()
+    {
+        window.location.href = "/PlanoConta/Cadastrar";
+    }
+
+
+    function Atualizar(id)
+    {
+        window.location.href = "/PlanoConta/Cadastrar/" + id;
+    }
+
+
+    function Excluir(id)
+    {
+        window.location.href = "/PlanoConta/Excluir/" + id;
+    }
+
+</script>
